@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm DevOps & Bảo Trì Phần Mềm</title>
+    <style>
+        body {font-family:Arial,sans-serif;margin:20px;background:#f4f4f4;}
+        .quiz-container {max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.1);}
+        h1 {text-align:center;color:#333;}
+        .question {margin-bottom:25px;padding:15px;border:1px solid #ddd;border-radius:5px;}
+        .question h3 {margin-top:0;color:#007bff;}
+        label {display:block;margin:5px 0;cursor:pointer;}
+        input[type=radio],input[type=checkbox]{margin-right:10px;}
+        input[type=text]{width:200px;padding:5px;margin:5px;border:1px solid #ccc;border-radius:3px;}
+        .done-btn {background:#007bff;color:#fff;padding:8px 15px;border:none;border-radius:5px;cursor:pointer;margin-top:10px;}
+        .done-btn:hover {background:#0056b3;}
+        .done-btn:disabled {background:#ccc;cursor:not-allowed;}
+        .feedback {margin-top:10px;padding:10px;border-radius:5px;font-weight:bold;}
+        .feedback.correct {background:#d4edda;color:green;border:1px solid #c3e6cb;}
+        .feedback.incorrect {background:#f8d7da;color:red;border:1px solid #f5c6cb;}
+        .subquestion {margin-left:20px;border-left:2px solid #eee;padding-left:10px;margin-bottom:10px;}
+        .drag-container {display:flex;justify-content:space-between;margin:10px 0;}
+        .drag-area {width:45%;min-height:150px;border:2px dashed #ccc;padding:10px;background:#f9f9f9;border-radius:5px;}
+        .drag-item {padding:8px;margin:5px;background:#e9ecef;border:1px solid #ddd;border-radius:3px;cursor:move;display:inline-block;}
+        .drag-item.dragging {opacity:.5;}
+        .drop-zone {min-height:30px;margin:5px 0;border:1px solid #aaa;background:#fff;border-radius:3px;padding:5px;}
+        button[type=button]{background:#28a745;color:#fff;padding:10px 20px;border:none;border-radius:5px;cursor:pointer;margin-top:20px;}
+        button[type=button]:hover{background:#218838;}
+        #result{margin-top:20px;padding:15px;background:#d4edda;border:1px solid #c3e6cb;border-radius:5px;display:none;}
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <h1>Trắc Nghiệm DevOps & Bảo Trì Phần Mềm</h1>
+    <p>Chọn đáp án và ấn nút “Xong” để kiểm tra từng câu. Sau đó ấn “Nộp Bài” để xem tổng kết.</p>
+    <form id="quizForm"></form>
+    <button type="button" onclick="submitQuiz()">Nộp Bài</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+    // ==== BÀI 1 ====
+    {id:1,question:"Quá trình đảm bảo phần mềm hoạt động ổn định sau triển khai gọi là gì?",options:["A. Vận hành phần mềm","B. Thiết kế hệ thống","C. Kiểm thử phần mềm","D. Phát triển phần mềm"],correct:0,type:"multiple"},
+    {id:2,question:"Bảo trì thích nghi (Adaptive Maintenance) là gì?",options:["A. Cải thiện giao diện người dùng sao cho phù hợp các chuẩn thiết kế UI/UX","B. Cập nhật phần mềm sao cho hoạt động ổn định trên môi trường mới","C. Loại bỏ chức năng cũ, và bổ sung thêm các chức năng mới cho phần mềm","D. Tối ưu thuật toán và cấu trúc dữ liệu để đáp ứng các yêu cầu thay đổi từ phía đối tác"],correct:1,type:"multiple"},
+    {id:3,question:"Loại bảo trì nào liên quan đến việc thêm tính năng mới dựa trên phản hồi người dùng?",options:["A. Bảo trì thích nghi","B. Bảo trì hiệu chỉnh","C. Bảo trì tiến hóa","D. Bảo trì phòng ngừa"],correct:2,type:"multiple"},
+    {id:4,question:"Lập trình viên nên làm gì trước khi thay đổi mã trong quá trình bảo trì?",options:["A. Xóa mã cũ","B. Hiểu rõ nguyên nhân và tác động của thay đổi","C. Sửa ngay mã nguồn để tiết kiệm thời gian","D. Đổi tên project"],correct:1,type:"multiple"},
+    {id:5,question:"Yếu tố nào quan trọng nhất giúp phần mềm dễ bảo trì?",options:["A. Có cấu trúc mã rõ ràng và được chú thích tốt","B. Dùng nhiều thư viện ngoài","C. Dùng ít dòng mã","D. Nhiều file cấu hình"],correct:0,type:"multiple"},
+    {id:6,question:"DevOps là sự kết hợp giữa <input type='text' name='fill6_1'> và <input type='text' name='fill6_2'> nhằm tối ưu quy trình phát triển phần mềm. Trong đó, nhóm <input type='text' name='fill6_3'> chịu trách nhiệm phát triển, trong khi nhóm <input type='text' name='fill6_4'> chịu trách nhiệm về cơ sở hạ tầng, triển khai ứng dụng, giám sát ứng dụng vận hành và đảm bảo ứng dụng hoạt động ổn định, hiểu quá trên môi trường vận hành.<br><small>Biết các thông tin có thể điền bao gồm: dev, ops, phát triển, vận hành</small>",correct:["dev","ops","phát triển","vận hành"],type:"fill"},
+    {id:7,question:"Bảo trì nhằm sửa lỗi được gọi là <input type='text' name='fill7_1'>. Bảo trì nhằm thích nghi với môi trường mới còn được gọi là <input type='text' name='fill7_2'>. Bảo trì nhằm giúp phần mềm tránh được lỗi tiềm ẩn, còn được gọi là <input type='text' name='fill7_3'>.<br><small>Biết các thông tin có thể điền bao gồm: bảo trì hiệu chỉnh, bảo trì thích nghi, bảo trì phòng ngừa</small>",correct:["bảo trì hiệu chỉnh","bảo trì thích nghi","bảo trì phòng ngừa"],type:"fill"},
+    {id:8,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) Một trong các lợi ích quan trọng của bảo trì phần mềm là đảm bảo phần mềm hoạt động ổn định, lâu dài, và nâng cao trải nghiệm người dùng",correct:true},
+        {text:"2) Bảo trì phần mềm được tiến hành trước khi phần mềm được triển khai đến môi trường người dùng",correct:false},
+        {text:"3) Việc đảm bảo phần mềm hoạt động đúng và ổn định sau khi đưa vào sử dụng là trách nhiệm của khách hàng, và người dùng, không thuộc trách nhiệm của nhóm vận hành.",correct:false},
+        {text:"4) Bảo trì phần mềm là quá trình duy trì và cải tiến phần mềm sau khi triển khai",correct:true}
+    ],type:"truefalse"},
+    {id:9,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) Sửa lỗi chức năng tìm kiếm do trả về kết quả sai vì khi người dùng sử dụng là ví dụ về bảo trì thích nghi (Adaptive maintenance)",correct:false},
+        {text:"2) Di chuyển ứng dụng sang hạ tầng mới (hạ tầng đám mây) là ví dụ về bảo trì sửa lỗi (Corrective Maintenance)",correct:false},
+        {text:"3) Theo dõi phiên bản mới của các thư viện phụ thuộc dự án và cập nhật định kỳ để ngăn ngừa lỗ hổng bảo mật, tránh các sự cố có thể xảy ra là ví dụ về bảo trì phòng ngừa (Preventive maintenance)",correct:true},
+        {text:"4) Nâng cấp tính năng tìm kiếm để tối ưu về mặt hiệu năng là một ví dụ về bảo trì tiến hóa (evolutionary maintenance)",correct:true}
+    ],type:"truefalse"},
+    {id:10,question:"DevOps kết hợp chặt chẽ giữa _.._?",options:["Kinh doanh và marketing","Kiểm thử và bảo trì","Phát triển và vận hành","Phân tích và thiết kế"],correct:2,type:"multiple"},
+    {id:11,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) DevOps có đầy đủ các lợi thế của các mô hình quy trình Agile",correct:false},
+        {text:"2) Với Agile, ROI tăng, do giá trị đặc trưng của sản phẩm tăng theo thời gian",correct:false},
+        {text:"3) Agile dựa trên nguyên tắc kinh tế: \"The sooner we deliver a feature, the sooner our customers will pay us for it\".",correct:true},
+        {text:"4) Agile dựa trên nguyên tắc kinh tế: \"The later we deliver a feature, the sooner our customers will pay us for it\".",correct:false}
+    ],type:"truefalse"},
+    {id:12,question:"Công cụ thường dùng trong DevOps (chọn 3):",options:["A. Microsoft Excel, Word","B. Maven/Gradle, Nexus, SonarQube","C. Git/GitHub, GitLab, Bitbucket","D. Jenkins, Docker, K8s"],correct:[1,2,3],type:"checkbox"},
+    {id:13,question:"Kéo công cụ vào đúng nhóm chức năng?",leftItems:["Phân tích mã nguồn tĩnh","CI/CD pipeline","Container hóa","Quản lý mã nguồn"],rightItems:["SonarQube","Jenkins","Docker","Git"],correctMatches:[[0,0],[1,1],[2,2],[3,3]],type:"dragdrop"},
+    {id:14,question:"Kéo mô hình phát triển phần mềm với đặc điểm phù hợp?",leftItems:["RUP","Scrum","Spiral","DevOps"],rightItems:["Lặp hai chiều và hướng đối tượng","Product backlog được kiểm soát bởi Product Owner","Bổ sung thêm phân tích rủi ro","Tự động hóa & triển khai liên tục"],correctMatches:[[0,0],[1,1],[2,2],[3,3]],type:"dragdrop"},
+    {id:15,question:"Vận hành phần mềm theo góc nhìn người dùng cuối là gì?",options:["A. Quá trình cải tiến hệ thống","B. Tìm lỗi logic","C. Cách người dùng tương tác với hệ thống để đạt mục tiêu","D. Quá trình sửa lỗi trong phần mềm"],correct:2,type:"multiple"},
+    {id:16,question:"Một phần mềm được đánh giá là “dễ bảo trì” khi nào?",options:["A. Có nhiều tính năng","B. Mã nguồn ngắn","C. Giao diện đẹp, nhiều người lập trình","D. Có cấu trúc rõ ràng, dễ hiểu, dễ thay đổi"],correct:3,type:"multiple"},
+    {id:17,question:"Bước đầu tiên trong quy trình bảo trì phần mềm là?",options:["A. Triển khai phần mềm mới","B. Viết mã mới","C. Kiểm thử hệ thống","D. Phân tích yêu cầu thay đổi"],correct:3,type:"multiple"},
+    {id:18,question:"Kéo đúng cặp loại bảo trì:",leftItems:["Adaptive","Corrective","Preventive","Perfective"],rightItems:["Thích nghi môi trường mới","Sửa lỗi","Ngăn ngừa lỗi tiềm ẩn","Cải thiện tính năng"],correctMatches:[[0,0],[1,1],[2,2],[3,3]],type:"dragdrop"},
+    {id:19,question:"Các quy trình phần mềm chia thành mấy loại?",options:["A. 4","B. 5","C. 2","D. 3"],correct:0,type:"multiple"},
+    {id:20,question:"Bảo trì hiệu chỉnh (Corrective Maintenance) nhằm mục đích gì?",options:["A. Cập nhật lại bản thiết kế phần mềm","B. Sửa lỗi sau khi phần mềm được triển khai đến người dùng cuối","C. Hiệu chỉnh phần mềm để nâng cao hiệu suất trước khi phần mềm được triển khai đến người dùng cuối.","D. Hiệu chỉnh lại các thông tin về kế hoạch triển khai dự án"],correct:1,type:"multiple"},
+    {id:21,question:"DevOps kết hợp chặt chẽ giữa?",options:["A. Phát triển và vận hành","B. Kinh doanh và marketing","C. Phân tích và thiết kế","D. Kiểm thử và bảo trì"],correct:0,type:"multiple"},
+    {id:22,question:"Trong quy trình DevOps, giai đoạn <input type='text' name='fill22_1'> bao gồm việc lập kế hoạch phát triển các chức năng và kế hoạch phát hành cho lần lặp chu trình tiếp theo. DevOps giúp rút ngắn <input type='text' name='fill22_2'> để phần mềm được phát hành nhanh hơn, và kết nối hai vai trò chính là phát triển và <input type='text' name='fill22_3'> trong chu trình.<br><small>Biết các thông tin có thể điền bao gồm: lập kế hoạch, chu kỳ phát hành, vận hành</small>",correct:["lập kế hoạch","chu kỳ phát hành","vận hành"],type:"fill"},
+    {id:23,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) Các quy trình phần mềm linh hoạt không loại bỏ được vấn đề tam giác thép",correct:true},
+        {text:"2) Vấn đề tam giác thép được hiểu là: sự cố định về tập yêu cầu sẽ dẫn đến lịch biểu cố định, ngân quỹ và các công nghệ cũng được cố định theo lịch biểu. Các thành viên tham gia triển khai dự án phải bám sát kế hoạch, liên tục bị thúc ép bởi deadline, chỉ cần thay đổi yêu cầu khách hàng, hoặc không hoàn thành công việc đúng tiến độ, dự án có thể dẫn đến thất bại",correct:true},
+        {text:"3) Các quy trình phần mềm lặp không loại bỏ được vấn đề về tam giác thép",correct:false},
+        {text:"4) Mô hình quy trình thác nước (waterfall model) loại bỏ hoàn toàn được vấn đề về tam giác thép (iron triangle)",correct:false}
+    ],type:"truefalse"},
+    {id:24,question:"Mô hình quy trình thác nước được giới thiệu bởi ai? vào năm nào?",options:["IBM (1967)","Winston W. Royce (1970)","Barry Boehm (1988)","Frederick P. Brooks (1975)"],correct:1,type:"multiple"},
+    {id:25,question:"So sánh DevOps với Waterfall, DevOps với Agile, hãy kéo các đặc điểm tương ứng?",leftItems:["Waterfall","DevOps","Agile"],rightItems:["Tuần tự từng giai đoạn, chậm đổi mới","Triển khai liên tục, phản hồi nhanh","Tập trung vào phát triển phần mềm linh hoạt"],correctMatches:[[0,0],[1,1],[2,2]],type:"dragdrop"},
+    {id:26,question:"Kéo đúng mô tả vào giai đoạn tương ứng trong quy trình DevOps?",leftItems:["Plan","Build","Test","Release"],rightItems:["Xác định yêu cầu và lộ trình","Biên dịch và đóng gói ứng dụng","Kiểm thử tự động","Phát hành sản phẩm"],correctMatches:[[0,0],[1,1],[2,2],[3,3]],type:"dragdrop"},
+    {id:27,question:"Bước đầu tiên trong quy trình DevOps là <input type='text' name='fill27_1'>, bước cuối cùng trong quy trình DevOps là <input type='text' name='fill27_2'>. Công cụ hỗ trợ cho bước đầu tiên là <input type='text' name='fill27_3'>, công cụ hỗ trợ cho bước cuối cùng là <input type='text' name='fill27_4'>. DevOps giúp cải thiện thời gian phát hành phần mềm bằng cách tự động hóa quy trình build và deploy.<br><small>Biết các thông tin có thể điền bao gồm: lập kế hoạch, giám sát hệ thống vận hành, jira, elk</small>",correct:["lập kế hoạch","giám sát hệ thống vận hành","jira","elk"],type:"fill"},
+    {id:28,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) Scrum và Kanban thuộc loại quy trình phần mềm dự đoán (predictive processes)",correct:false},
+        {text:"2) RUP, Spiral là các mô hình quy trình phần mềm thuộc loại quy trình lặp (iterative processes)",correct:true},
+        {text:"3) RUP, Spiral là các mô hình quy trình phần mềm thuộc loại quy trình dự đoán (predictive processes)",correct:false},
+        {text:"4) Scrum và Kanban thuộc loại quy trình phần mềm linh hoạt (Adaptive Processes)",correct:true}
+    ],type:"truefalse"},
+    {id:29,question:"Mục tiêu của bảo trì phòng ngừa là gì?",options:["Ngăn ngừa lỗi có thể phát sinh","Tối ưu hóa giao diện","Thêm chức năng mới","Kiểm tra tính bảo mật"],correct:0,type:"multiple"},
+    {id:30,question:"Một trong các đặc điểm khác biệt quan trọng của DevOps so với quy trình phần mềm truyền thống là gì?",options:["Tự động hóa quy trình với sự trợ giúp của chuỗi các công cụ, công nghệ hiện đại","Không cần kiểm thử phần mềm một cách nghiêm ngặt","Không cần quản lý lỗi các lỗi là không thể xảy ra khi tổ chức/doanh nghiệp áp dụng DevOps","Triển khai thủ công các công đoạn trong quy trình phần mềm"],correct:0,type:"multiple"},
+    {id:31,question:"Kéo mô tả vào đúng giai đoạn tương ứng của DevOps?",leftItems:["Building","Coding","Monitoring","Testing","Deploying"],rightItems:["Biên dịch mã nguồn","Viết mã","Theo dõi hệ thống vận hành","Kiểm thử","Triển khai lên môi trường vận hành"],correctMatches:[[0,0],[1,1],[2,2],[3,3],[4,4]],type:"dragdrop"},
+    
+    // ==== BÀI 2 ====
+    {id:32,question:"DevOps thay đổi tư duy làm việc bằng cách nào? (Chọn 2 đáp án)",options:["A. Khuyến khích cải tiến liên tục","B. Tăng tính cộng tác giữa đội ngũ phát triển và đội ngũ vận hành","C. Tách biệt vai trò phát triển và vận hành","D. Loại bỏ hoàn toàn kiểm thử"],correct:[0,1],type:"checkbox"},
+    {id:33,question:"DevOps giúp xóa bỏ các rào cản nào trong tổ chức? (Chọn 3 đáp án)",options:["A. Thiếu hiểu biết giữa các nhóm dev, ops, customer","B. Giao tiếp rời rạc","C. Bức tường ngăn giữa Dev và Ops","D. Quản trị thay đổi có kiểm soát"],correct:[0,1,2],type:"checkbox"},
+    {id:34,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) DevOps giúp giảm xung đột giữa nhóm phát triển và nhóm vận hành nhờ cùng chia sẻ mục tiêu.",correct:true},
+        {text:"2) DevOps yêu cầu sự minh bạch và phản hồi liên tục giữa các nhóm.",correct:true},
+        {text:"3) Việc chia sẻ thông tin, dữ liệu là yếu tố văn hóa quan trọng trong môi trường DevOps.",correct:true},
+        {text:"4) Các tổ chức áp dụng DevOps có thể giữ nguyên mô hình tổ chức cũ mà không cần thay đổi tư duy các cấp lãnh đạo.",correct:false}
+    ],type:"truefalse"},
+    {id:35,question:"Kéo đúng nguyên lý DevOps vào chức năng hệ thống bán hàng?",leftItems:["Tách sản phẩm thành các dịch vụ riêng và tự động cấp phát hạ tầng tương ứng","Triển khai nhanh module thanh toán","Theo dõi hoạt động tồn kho theo thời gian thực"],rightItems:["Microservices + IaC","Continuous Deployment","Monitoring & Logging"],correctMatches:[[0,0],[1,1],[2,2]],type:"dragdrop"},
+    {id:36,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) DevOps chỉ đơn thuần là thay đổi công cụ, quy trình, không ảnh hưởng đến văn hóa tổ chức.",correct:false},
+        {text:"2) Một trong những thách thức khi áp dụng DevOps là sự kháng cự từ nhân sự quen quy trình cũ.",correct:true},
+        {text:"3) Khi áp dụng DevOps, các nhóm cần học cách chia sẻ trách nhiệm và mục tiêu chung.",correct:true},
+        {text:"4) Tự động hóa trong DevOps giúp giảm bớt trách nhiệm của con người, nên tinh thần trách nhiệm cá nhân không còn quan trọng.",correct:false}
+    ],type:"truefalse"},
+    {id:37,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) Chuyển từ Agile sang DevOps yêu cầu thay đổi lớn về tư duy, đặc biệt ở vai trò quản lý.",correct:true},
+        {text:"2) Nếu không có sự hỗ trợ từ lãnh đạo cấp cao, DevOps vẫn có thể triển khai hiệu quả trên toàn tổ chức.",correct:false},
+        {text:"3) Agile không đề cập đến vận hành, vì vậy khi doanh nghiệp chuyển sang DevOps, việc tích hợp vận hành trong DevOps là một thay đổi văn hóa lớn.",correct:true},
+        {text:"4) Scrum thường chỉ tập trung vào phát triển, còn DevOps bao gồm cả vận hành và giám sát.",correct:true}
+    ],type:"truefalse"},
+    {id:38,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) Tự động hóa trong DevOps giúp rút ngắn chu kỳ phát hành phần mềm, tăng tần suất release, giảm thiểu thao tác thủ công và lỗi con người",correct:true},
+        {text:"2) Tự động hóa trong DevOps làm giảm nhu cầu giám sát hệ thống vì mọi thứ đều diễn ra tự động.",correct:false},
+        {text:"3) Tự động hóa trong DevOps bao gồm build, test, deploy, monitoring, infrastructure provisioning và security.",correct:true},
+        {text:"4) Tự động hóa trong DevOps chỉ áp dụng cho quá trình build và deploy ứng dụng.",correct:false}
+    ],type:"truefalse"},
+    {id:39,question:"Một hệ thống DevOps tốt sẽ tự động hóa được cả việc tạo môi trường hạ tầng mới thông qua <input type='text' name='fill39_1'>. Công cụ để viết code IaC là <input type='text' name='fill39_2'>. Cơ sở hạ tầng dự án cũng có thể được quản lý dưới dạng mã, công cụ thường được sử dụng để quản lý hạ tầng là <input type='text' name='fill39_3'>.<br><small>Biết các thông tin có thể điền gồm: cơ sở hạ tầng dưới dạng code (iac); terraform; ansible</small>",correct:["cơ sở hạ tầng dưới dạng code (iac)","terraform","ansible"],type:"fill"},
+    {id:40,question:"Trong DevOps, tích hợp liên tục được viết tắt là <input type='text' name='fill40_1'>; phát hành liên tục viết tắt là <input type='text' name='fill40_2'> . Công cụ phổ biến để tự động hóa pipeline CI/CD là <input type='text' name='fill40_3'>, hoặc tính năng <input type='text' name='fill40_4'> của GitHub.<br><small>Biết các thông tin có thể điền bao gồm: ci; cd; jenkins; github actions</small>",correct:["ci","cd","jenkins","github actions"],type:"fill"},
+    {id:41,question:"CI pipeline thường bao gồm các bước: kiểm tra cú pháp, biên dịch mã và chạy <input type='text' name='fill41_1'> tự động. Trong khi CI kết thúc ở bước kiểm thử, thì CD pipeline tiếp tục bằng việc <input type='text' name='fill41_2'> lên môi trường staging hoặc production. DevOps pipeline bao phủ cả quy trình từ lên kế hoạch, viết mã, kiểm thử, triển khai đến <input type='text' name='fill41_3'> và phản hồi.<br><small>Biết các thông tin có thể điền bao gồm: kiểm thử; triển khai; giám sát</small>",correct:["kiểm thử","triển khai","giám sát"],type:"fill"},
+    {id:42,question:"Đâu KHÔNG phải là các nguyên lý cốt lõi trong DevOps? (chọn 3)",options:["A. Tự động hóa kiểm thử","B. Cập nhật tài liệu hàng năm","C. Mọi thứ do người quản lý quyết định","D. Viết tài liệu chi tiết bằng tay"],correct:[1,2,3],type:"checkbox"},
+    {id:43,question:"Những nguyên lý DevOps nào giúp triển khai hạ tầng một cách có thể lặp lại, dễ kiểm soát, có thể rollback? (chọn 2)",options:["A. Manual Configuration","B. Infrastructure as Code (IaC)","C. IaaS (Infrastructure as a Service)","D. Continuous Deployment"],correct:[1,3],type:"checkbox"},
+    {id:44,question:"Để đảm bảo hệ thống ổn định, DevOps cần thực hiện các nguyên lý nào? (chọn 2)",options:["A. Kiểm thử liên tục","B. Triển khai thủ công theo ca trực","C. Giám sát & đo lường","D. Lập trình hướng sự kiện"],correct:[0,2],type:"checkbox"},
+    {id:45,question:"Kéo nguyên lý DevOps phù hợp với mô tả tương ứng?",leftItems:["Theo dõi CPU, memory hệ thống","Tạo môi trường staging bằng mã","Tự động build khi có commit mới"],rightItems:["Monitoring","Infrastructure as Code","Continuous Integration"],correctMatches:[[0,0],[1,1],[2,2]],type:"dragdrop"},
+    {id:46,question:"Kéo thả giai đoạn DevOps tương ứng với công cụ hỗ trợ?",leftItems:["Prometheus","Git","Jenkins"],rightItems:["Giám sát","Quản lý mã nguồn","Tích hợp và phát hành liên tục"],correctMatches:[[0,0],[1,1],[2,2]],type:"dragdrop"},
+    {id:47,question:"Kéo đúng mục đích sử dụng với công cụ, kỹ thuật áp dụng trong kiến trúc microservices?",leftItems:["Kubernetes","REST API","Docker"],rightItems:["Điều phối container","Giao tiếp giữa các microservices","Container hóa dịch vụ"],correctMatches:[[0,0],[1,1],[2,2]],type:"dragdrop"},
+    {id:48,question:"Yếu tố văn hóa nào sau đây phù hợp với DevOps? (chọn 2)",options:["A. Giao tiếp cởi mở và minh bạch giữa các nhóm","B. Trách nhiệm thuộc riêng nhóm vận hành (Ops)","C. Cấu trúc phân tầng nghiêm ngặt","D. Chia sẻ trách nhiệm giữa các nhóm Dev và Ops"],correct:[0,3],type:"checkbox"},
+    {id:49,question:"Các phát biểu sau đúng hay sai?",subquestions:[
+        {text:"1) Việc chuyển sang DevOps không làm thay đổi gì đối với quy trình quản lý backlog của Scrum vì Backlog KHÔNG thể mở rộng để bao gồm cả yêu cầu hạ tầng, CI/CD, bảo mật...",correct:false},
+        {text:"2) Scrum Master không còn vai trò gì trong môi trường DevOps vì Scrum Master sẽ KHÔNG thể giúp đội thích nghi với văn hóa DevOps bằng cách dẫn dắt họ đi đến các cải tiến liên tục.",correct:false},
+        {text:"3) Việc áp dụng DevOps đòi hỏi tổ chức phải đầu tư vào hạ tầng tự động hóa nhiều hơn so với Agile truyền thống.",correct:true},
+        {text:"4) Agile khuyến khích cộng tác liên chức năng, nên chuyển sang DevOps sẽ không gặp bất kỳ thách thức tổ chức nào vì DevOps KHÔNG yêu cầu sự liên kết chặt với nhóm vận hành và nhóm bảo mật – điều này hoàn toàn khớp với Agile.",correct:false}
+    ],type:"truefalse"},
+    {id:50,question:"Kiến trúc <input type='text' name='fill50_1'> cho phép chia nhỏ hệ thống thành các dịch vụ độc lập, dễ phát triển và triển khai riêng biệt. Công cụ <input type='text' name='fill50_2'> thường được dùng để triển khai và điều phối các container microservices trong môi trường DevOps. Trong kiến trúc microservices, mỗi dịch vụ nên có cơ sở dữ liệu <input type='text' name='fill50_3'> để đảm bảo độc lập.<br><small>Biết các thông tin có thể điền bao gồm: microservices; k8s; riêng biệt (own database)</small>",correct:["microservices","k8s","riêng biệt (own database)"],type:"fill"},
+    {id:51,question:"Microservices cho phép các nhóm phát triển triển khai độc lập, từ đó thúc đẩy tinh thần <input type='text' name='fill51_1'> và phản hồi nhanh. Việc phát hành tự động từng dịch vụ riêng biệt được thực hiện nhờ <input type='text' name='fill51_2'>. Tích hợp microservices, tư duy DevOps và tự động hóa hoàn toàn giúp tổ chức đạt được sự <input type='text' name='fill51_3'> về kỹ thuật và vận hành.<br><small>Biết các thông tin có thể điền bao gồm: tự chủ; cd pipelines; linh hoạt</small>",correct:["tự chủ","cd pipelines","linh hoạt"],type:"fill"},
+    {id:52,question:"Các công cụ CI/CD giúp thực hiện những nguyên lý nào sau đây? (chọn 3)",options:["A. Tích hợp liên tục","B. Phát hành liên tục","C. Triển khai liên tục","D. Sinh site cho mã"],correct:[0,1,2],type:"checkbox"},
+    {id:53,question:"Kéo vai trò đúng trách nhiệm vào từng vai trò tương ứng trong nhóm trong DevOps?",leftItems:["Developer","QA Engineer","Operations"],rightItems:["Viết mã, tích hợp tính năng mới","Kiểm thử và đảm bảo chất lượng","Vận hành, triển khai hệ thống"],correctMatches:[[0,0],[1,1],[2,2]],type:"dragdrop"},
+    {id:54,question:"DevOps khuyến khích tổ chức xây dựng văn hóa như thế nào? (chọn 2)",options:["A. Văn hóa học hỏi từ sai lầm","B. Văn hóa sợ sai, tránh lỗi","C. Văn hóa trì hoãn lỗi và định kỳ (hàng tháng) khắc phục một loạt các lỗi mắc phải.","D. Văn hóa phản hồi nhanh, cải tiến liên tục"],correct:[0,3],type:"checkbox"},
+    {id:55,question:"Đâu là các nguyên lý cốt lõi của DevOps? (chọn 3)",options:["A. Tích hợp liên tục và giao tiếp thường xuyên","B. Tập trung vào release theo tháng","C. Tự động hóa mọi thứ","D. Triển khai liên tục, hiệu quả, an toàn với sự phối hợp chặt chẽ của các bên liên quan"],correct:[0,2,3],type:"checkbox"},
+    {id:56,question:"Trong một hệ thống DevOps hiện đại, các mức kiểm thử liên tục nên áp dụng bao gồm? (chọn 3)",options:["A. Kiểm thử tích hợp","B. Kiểm thử hồi quy tự động","C. Kiểm thử đơn vị (unit test)","D. Kiểm thử thủ công cuối kỳ"],correct:[0,1,2],type:"checkbox"},
+    {id:57,question:"Kéo lợi ích thả vào nguyên lý DevOps tương ứng?",leftItems:["Phân tích sự cố, đảm bảo ổn định","Phát hiện lỗi sớm trong mã nguồn","Dễ dàng cấu hình, mở rộng hạ tầng"],rightItems:["Continuous Integration","Giám sát & Logs","IaC"],correctMatches:[[1,0],[0,1],[2,2]],type:"dragdrop"},
+    {id:58,question:"Mục tiêu của DevOps là gì trong thay đổi tư duy tổ chức? (chọn 2)",options:["A. Thúc đẩy quy trình làm việc theo silo","B. Tăng số lượng nhân viên vận hành","C. Tích hợp kiểm thử và triển khai vào quy trình phát triển","D. Tạo ra sự linh hoạt và phản hồi nhanh"],correct:[2,3],type:"checkbox"},
+    {id:59,question:"Ghép trách nhiệm với vai trò trong nhóm DevOps?",leftItems:["Scrum Master","Developer & tester","Ops Engineer","Product Owner"],rightItems:["Điều phối nhóm, loại bỏ trở ngại","Phát triển và kiểm thử tính năng sản phẩm","Thiết lập CI/CD, tự động hóa hạ tầng","Quản lý yêu cầu, ưu tiên backlog"],correctMatches:[[0,0],[1,1],[2,2],[3,3]],type:"dragdrop"},
+    {id:60,question:"Kéo thông tin phù hợp với đặc điểm của microservices ở cột bên phải",leftItems:["Tách biệt chức năng","Sử dụng cơ sở dữ liệu riêng","Triển khai độc lập"],rightItems:["Mỗi microservice lo 1 nghiệp vụ","Đảm bảo tính độc lập dữ liệu","Dễ cập nhật không ảnh hưởng toàn hệ thống"],correctMatches:[[0,0],[1,1],[2,2]],type:"dragdrop"},
+    {id:61,question:"Để đảm bảo bảo mật thông tin trong DevOps, nên áp dụng _____? (chọn 3)",options:["A. Sử dụng công cụ quản lý secrets","B. Lưu tất cả mật khẩu trong code","C. Quét lỗ hổng tự động trong CI pipeline","D. Phân quyền truy cập theo vai trò"],correct:[0,2,3],type:"checkbox"}
+];
+
+let individualScores = {};
+
+function renderQuiz(){
+    const form=document.getElementById('quizForm');form.innerHTML='';
+    questions.forEach(q=>{
+        const div=document.createElement('div');div.className='question';div.id=`qdiv${q.id}`;
+        let html=`<h3>Câu ${q.id}: ${q.question}</h3>`;
+        if(q.type==='multiple'||q.type==='checkbox'){
+            const inputType=q.type==='multiple'?'radio':'checkbox';
+            q.options.forEach((opt,i)=>html+=`<label><input type="${inputType}" name="q${q.id}" value="${i}">${opt}</label>`);
+        }else if(q.type==='truefalse'){
+            q.subquestions.forEach((sub,i)=>html+=`<div class="subquestion"><strong>${sub.text}</strong><br><label><input type="radio" name="sub${q.id}_${i}" value="true"> Đúng</label><label><input type="radio" name="sub${q.id}_${i}" value="false"> Sai</label></div>`);
+        }else if(q.type==='dragdrop'){
+            let container='<div class="drag-container"><div class="drag-area"><h4>Left (kéo từ đây):</h4>';
+            q.leftItems.forEach((it,i)=>container+=`<div class="drag-item" draggable="true" id="left${q.id}_${i}">${it}</div>`);
+            container+='</div><div class="drag-area"><h4>Right (thả vào đây):</h4>';
+            q.rightItems.forEach((it,i)=>container+=`<div class="drop-zone" id="right${q.id}_${i}">${it}</div>`);
+            container+='</div></div>';html+=container;
+        }
+        html+=`<button type="button" class="done-btn" onclick="checkAnswer(${q.id})">Xong</button><div id="feedback${q.id}" class="feedback" style="display:none;"></div>`;
+        div.innerHTML=html;form.appendChild(div);
+    });
+    document.addEventListener('dragstart',dragStart);
+    document.addEventListener('dragover',allowDrop);
+    document.addEventListener('drop',drop);
+}
+function checkAnswer(id){
+    const q=questions.find(x=>x.id===id);
+    const fb=document.getElementById(`feedback${id}`);
+    const btn=document.querySelector(`#qdiv${id} .done-btn`);
+    btn.disabled=true;
+    let ok=false,msg='';
+    if(q.type==='multiple'){
+        const sel=document.querySelector(`input[name="q${id}"]:checked`);
+        if(sel&&parseInt(sel.value)===q.correct){ok=true;msg='Đúng!';}
+        else msg=`Sai. Đáp án đúng: <span style="color:red;">${q.options[q.correct]}</span>`;
+    }else if(q.type==='checkbox'){
+        const sel=Array.from(document.querySelectorAll(`input[name="q${id}"]:checked`)).map(x=>parseInt(x.value)).sort();
+        const cor=Array.isArray(q.correct)?q.correct.sort():[q.correct];
+        if(JSON.stringify(sel)===JSON.stringify(cor)){ok=true;msg='Đúng!';}
+        else msg=`Sai. Đáp án đúng: <span style="color:red;">${cor.map(i=>q.options[i]).join(', ')}</span>`;
+    }else if(q.type==='truefalse'){
+        let cnt=0;
+        q.subquestions.forEach((s,i)=>{
+            const sel=document.querySelector(`input[name="sub${id}_${i}"]:checked`);
+            if(sel && (sel.value==='true')===s.correct) cnt++;
+        });
+        if(cnt===q.subquestions.length){ok=true;msg='Đúng!';}
+        else msg=`Sai. Có ${cnt}/${q.subquestions.length} đúng.`;
+    }else if(q.type==='fill'){
+        let cnt=0;
+        q.correct.forEach((a,i)=>{
+            const inp=document.querySelector(`input[name="fill${id}_${i+1}"]`);
+            if(inp && inp.value.trim().toLowerCase().includes(a.toLowerCase())) cnt++;
+        });
+        if(cnt===q.correct.length){ok=true;msg='Đúng!';}
+        else msg=`Sai. Đáp án đúng: <span style="color:red;">${q.correct.join(', ')}</span>`;
+    }else if(q.type==='dragdrop'){
+        let cnt=0;
+        q.correctMatches.forEach(([l,r])=>{
+            const dragged=document.getElementById(`left${id}_${l}`);
+            const target=document.getElementById(`right${id}_${r}`);
+            if(dragged && dragged.parentNode===target) cnt++;
+        });
+        if(cnt===q.correctMatches.length){ok=true;msg='Đúng!';}
+        else msg=`Sai. Có ${cnt}/${q.correctMatches.length} đúng.`;
+    }
+    fb.innerHTML=msg;fb.className=`feedback ${ok?'correct':'incorrect'}`;fb.style.display='block';
+    individualScores[id]=ok?1:0;
+}
+function dragStart(e){e.dataTransfer.setData('text/plain',e.target.id);e.target.classList.add('dragging');}
+function allowDrop(e){e.preventDefault();}
+function drop(e){e.preventDefault();const data=e.dataTransfer.getData('text/plain');const el=document.getElementById(data);e.target.appendChild(el);el.classList.remove('dragging');}
+function submitQuiz(){
+    let score=Object.values(individualScores).reduce((a,b)=>a+b,0);
+    let total=questions.length;
+    let html=`<h2>Kết Quả: ${score}/${total}</h2><ul>`;
+    questions.forEach(q=>{const ok=individualScores[q.id]===1;html+=`<li class="${ok?'correct':'incorrect'}">Câu ${q.id}: ${ok?'Đúng':'Sai'}</li>`;});
+    html+='</ul>';document.getElementById('result').innerHTML=html;document.getElementById('result').style.display='block';
+}
+renderQuiz();
+</script>
+</body>
+</html>
